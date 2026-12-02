@@ -1,8 +1,6 @@
 
 import threading
 import time  # Atualmente não está sendo utilizado
-from wsgiref.validate import check_iterator
-
 from prompt_toolkit import PromptSession, layout
 from prompt_toolkit import print_formatted_text
 from prompt_toolkit.formatted_text import HTML
@@ -13,6 +11,10 @@ from prompt_toolkit.layout.containers import HSplit, Window
 from prompt_toolkit.widgets import Frame, TextArea
 from prompt_toolkit.layout.controls import FormattedTextControl
 
+default_time = 25
+elapsed_time = default_time
+status = "parado"
+
 titulo = Window(
     height=3,
     content=FormattedTextControl(
@@ -20,6 +22,10 @@ titulo = Window(
     ),
     align="CENTER"
 )
+
+def formatar_tempo():
+    minutos, segundos = divmod(elapsed_time, 60)
+    return f"{minutos:02d}:{segundos:02d}"
 
 contador = Window(
     height=5,
@@ -46,12 +52,8 @@ app = Application(
     full_screen=True
 )
 
-app.run()
-
 # Configurações iniciais do temporizador
-default_time = 25
-elapsed_time = default_time
-status = "parado"
+
 
 
 # Eventos utilizados para controlar a thread
@@ -65,10 +67,6 @@ print("Comandos: iniciar | reset | pausar | sair")
 
 # Cria uma sessão para receber os comandos do usuário
 sessao = PromptSession()
-
-def formatar_tempo():
-    minutos, segundos = divmod(elapsed_time, 60)
-    return f"{minutos:02d}:{segundos:02d}"
 
 def temporizador():
     global elapsed_time
@@ -124,7 +122,6 @@ with patch_stdout():
         # INICIAR: começa ou retoma o temporizador
         if do_it == "iniciar" and status in ["pausado", "parado"]:
             status = "executando"
-            print(elapsed_time)
             executando.set()
 
         # RESET: restaura o tempo e interrompe a contagem
@@ -151,6 +148,8 @@ with patch_stdout():
             thread.join()
             break
 
+app.run()
+print("depois do app.run()")
 
 # Exibe as informações finais do temporizador
 print(f"Status: {status}")
