@@ -1,0 +1,22 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Arquivos temporários do Python
+__pycache__/
+*.py[cod]
+
+# Configurações do PyCharm
+.idea/
+
+# Arquivos de ambiente e configurações locais
+.env
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Instruções auxiliares
+CLAUDE.md
+REGISTRO.md
